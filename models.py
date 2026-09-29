@@ -134,10 +134,15 @@ class nn():
             no_local_storage = False
 
         try:
+            import sys
+            np.set_printoptions(threshold=sys.maxsize)
             with open(f"{LOCAL_STORAGE_PATH}/{name}.txt", "w") as f:
-                for layer in self.layers: 
+                for layer in self.layers:
                     f.write(f"{layer.w}&{layer.b}\0")
+                # np.savez(f"{name}.txt",  [[layer.w, layer.b] for layer in self.layers])
                 f.close()
+            np.set_printoptions(threshold=False)
+            
         except FileNotFoundError:
             print("(!) Error: No local storage was not found.")
             print("(!) Caution: local storage will be created, the second time related operation is touched.")
