@@ -50,8 +50,23 @@ mlp = nn(
         Dense(16, ReLU),
         Dense(10, softmax)
 )
-```
+```  
+You can also build the same architechure by fusing recursively:  
 
+```python
+flatten = Flatten()
+dense1 = Dense(16, ReLU)
+dense2 = Dense(16, ReLU)
+output = Dense(10, softmax)
+
+# Fuse the layers
+dense1(flatten)
+dense2(dense1)
+output(dense2)
+
+output(dense2(dense1(flatten))) # This will also work
+```
+  
 compile the model:  
 ```python
 mlp.compile(
