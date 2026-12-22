@@ -1,6 +1,6 @@
 # What is it?
 
-A **neural network framework** implemented entirely from scratch. It reconstructs fundamental deep learning components, including _convolution kernels, pooling operations, auto-selecting for the optimal convolution algorithm, channel handling, optimizers, activation functions, and parameter initialization strategies_.  
+A **neural network framework** implemented entirely from scratch (no vibe coding). It reconstructs fundamental deep learning components, including _convolution kernels, pooling operations, auto-selecting for the optimal convolution algorithm, channel handling, optimizers, activation functions, and parameter initialization strategies_.  
 
 The framework emphasizes **modularity, transparency, and user control**, enabling direct inspection and control of the learning mechanics.  
 
